@@ -2,7 +2,7 @@ package dev.coder2195.save_my_cooldowns;
 
 //? if neoforge {
 
-import dev.coder2195.save_my_cooldowns.networking.ClientboundCooldownSyncPayload;
+/*import dev.coder2195.save_my_cooldowns.networking.ClientboundCooldownSyncPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -47,4 +47,4 @@ public class SaveMyCooldownsNeoforge {
     }
   }
 }
-//?}
+*///?}

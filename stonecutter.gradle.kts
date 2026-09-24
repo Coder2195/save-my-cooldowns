@@ -3,7 +3,7 @@ plugins {
   id("co.uzzu.dotenv.gradle") version "4.0.0"
 }
 
-stonecutter active "latest-neoforge"
+stonecutter active "latest-fabric"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {

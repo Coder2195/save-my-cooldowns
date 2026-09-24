@@ -151,5 +151,3 @@ publishMods {
     changelogType = "markdown"
   }
 }
-
-

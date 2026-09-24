@@ -20,7 +20,7 @@ public class SaveMyCooldowns {
    */
   public static final Logger LOGGER = LoggerFactory.getLogger("save_my_cooldowns");
   public static final String VERSION = /*$ mod_version*/ "0.1.0";
-  public static final String MINECRAFT = /*$ minecraft*/ "26.2";
+  public static final String MINECRAFT = /*$ minecraft*/ "26.3";
   public static final String ID = "save_my_cooldowns";
 
   /**
