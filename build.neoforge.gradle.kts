@@ -115,7 +115,7 @@ publishMods {
   modLoaders.add("neoforge")
 
   dryRun = !env.isPresent("MODRINTH_TOKEN")
-    || !env.isPresent("CURSEFORGE_TOKEN")
+    || !env.isPresent("CURSEFORGE_TOKEN") || stonecutter.current.project.contains("oldest")
 
 
   modrinth {
