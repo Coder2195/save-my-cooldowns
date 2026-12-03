@@ -11,7 +11,7 @@ pluginManagement {
 
 plugins {
   // Check the latest version on https://stonecutter.kikugie.dev/blog/changes/0.9
-  id("dev.kikugie.stonecutter") version "0.9.7"
+  id("dev.kikugie.stonecutter") version "0.10.1"
 
   // Used for cross-compat for 26.1+ and older versions (https://codeberg.org/KikuGie/loom-back-compat)
   id("dev.kikugie.loom-back-compat") version "0.4.2"
@@ -42,6 +42,9 @@ stonecutter {
 //        match("1.21.11", "fabric", "neoforge")
 //        match("26.1", "fabric", "neoforge", version = "26.1.2")
     match("latest", "fabric", "neoforge", version = "26.3")
+    match("1.21.11", "fabric", "neoforge", version = "1.21.11")
+    match("1.21.10", "fabric", "neoforge", version = "1.21.10")
+    match("oldest", "fabric", "neoforge", version = "1.21.10")
 
     vcsVersion = "latest-fabric"
   }

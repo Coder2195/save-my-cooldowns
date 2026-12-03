@@ -11,7 +11,10 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 public class SaveMyCooldownsFabric implements ModInitializer {
   @Override
   public void onInitialize() {
-    PayloadTypeRegistry.clientboundPlay().register(ClientboundCooldownSyncPayload.TYPE, ClientboundCooldownSyncPayload.CODEC);
+
+    PayloadTypeRegistry
+      /*? if > 1.21.11 {*/.clientboundPlay()/*? } else { *//*.playS2C()*//*? }*/
+      .register(ClientboundCooldownSyncPayload.TYPE, ClientboundCooldownSyncPayload.CODEC);
 
     ServerPlayConnectionEvents.JOIN.register((listener, sender, server) -> {
       var player = listener.player;
@@ -19,4 +22,4 @@ public class SaveMyCooldownsFabric implements ModInitializer {
     });
   }
 }
-//?}
+//? }

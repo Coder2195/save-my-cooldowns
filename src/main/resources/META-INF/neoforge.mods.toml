@@ -10,7 +10,10 @@ version = "${version}"
 authors = "Me!"
 description = "This is an example description! Tell everyone what your mod is about!"
 
+# 26.2-
 logoFile = "assets/save_my_cooldowns/icon.png"
+# 26.2+
+iconFile = "assets/save_my_cooldowns/icon.png"
 #displayURL = "..."
 #issueTrackerUrl = "..."
 

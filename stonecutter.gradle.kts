@@ -19,14 +19,20 @@ stonecutter parameters {
     match(loader, "fabric", "neoforge")
   }
 
-  swaps["mod_version"] = "\"${properties.get<String>("mod.version")}\";"
+  swaps["mod_version"] = "\"${properties["mod.version"]}\";"
   swaps["minecraft"] = "\"${node.metadata.version}\";"
-  constants["release"] = properties.get<String>("mod.id") != "save_my_cooldowns"
-  dependencies["fapi"] = properties.getOrNull<String>("deps.fabric_api") ?: "0"
+  constants["release"] = properties["mod.id"] != "save_my_cooldowns"
+  targets["fapi"] = properties.getOrNull("deps.fabric_api") ?: "0"
 
   replacements {
     string(current.parsed >= "1.21.11") {
       replace("ResourceLocation", "Identifier")
+    }
+    string(current.parsed >= "1.21.11") {
+      replace("import org.jetbrains.annotations.NotNull;", "import org.jspecify.annotations.NonNull;")
+    }
+    string(current.parsed >= "1.21.11") {
+      replace("@NotNull ", "@NonNull ")
     }
 
     string(current.parsed >= "26.1") {

@@ -1,3 +1,5 @@
-# 0.1.1
+# 0.2.0
 
-No new breaking changes, add 26.3
+Adds 1.21.10 and 1.21.11, fixes potential crashing bug on Fabric
+
+Fixes a neoforge warning about mod icons

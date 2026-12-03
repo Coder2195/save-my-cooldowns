@@ -2,32 +2,47 @@
 mod.id = "save_my_cooldowns"
 mod.name = "Save My Cooldowns"
 mod.group = "dev.coder2195.save_my_cooldowns"
-mod.version = "0.1.1"
+mod.version = "0.2.0"
 publish.curseforge = "1631265"
 publish.modrinth = "dY5frha3"
 
-deps.fabric_loader = "0.19.3"
+deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.17-SNAPSHOT"
 
-["1.21.1"]
+["oldest"]
 # List of releases to be marked compatible on Modrinth/Curseforge
-mod.mc_releases = ["1.21", "1.21.1"]
+mod.mc_releases = ["1.21.10"]
+mod.readable_versions = "1.21.10"
 
-
-[fabric."1.21.1"]
+[fabric."oldest"]
 # Mod compatibility range in fabric.mod.json/neoforge.mods.toml
-mod.mc_compat = ">=1.21 <=1.21.1"
-deps.fabric_api = "0.116.15+1.21.1"
+mod.mc_compat = "~1.21.10"
+deps.fabric_api = "0.138.4+1.21.10"
 
 
-[neoforge."1.21.1"]
-mod.mc_compat = "[1.21, 1.21.1]"
-deps.neo_loader = "21.1.248"
+[neoforge."oldest"]
+mod.mc_compat = "[1.21.10,1.21.10]"
+deps.neo_loader = "21.10.64"
+
+["1.21.10"]
+# List of releases to be marked compatible on Modrinth/Curseforge
+mod.mc_releases = ["1.21.10"]
+mod.readable_versions = "1.21.10"
+
+[fabric."1.21.10"]
+# Mod compatibility range in fabric.mod.json/neoforge.mods.toml
+mod.mc_compat = "~1.21.10"
+deps.fabric_api = "0.138.4+1.21.10"
+
+
+[neoforge."1.21.10"]
+mod.mc_compat = "[1.21.10,1.21.10]"
+deps.neo_loader = "21.10.64"
 
 
 ["1.21.11"]
 mod.mc_releases = ["1.21.11"]
-
+mod.readable_versions = "1.21.11"
 
 [fabric."1.21.11"]
 mod.mc_compat = "~1.21.11"
@@ -42,9 +57,8 @@ mod.mc_releases = ["26.1", "26.1.1", "26.1.2", "26.2", "26.3"]
 mod.readable_versions = "26.1 to 26.3"
 
 [fabric."latest"]
-mod.mc_compat = "[26.1, 26.4)"
+mod.mc_compat = ">=26.1 <26.4"
 deps.fabric_api = "0.161.0+26.3"
-
 
 [neoforge."latest"]
 mod.mc_compat = "[26.1, 26.4)"

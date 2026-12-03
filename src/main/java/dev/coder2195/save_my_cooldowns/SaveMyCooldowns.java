@@ -2,7 +2,7 @@ package dev.coder2195.save_my_cooldowns;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.network.RegistryFriendlyByteBuf;
+import io.netty.buffer.ByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
@@ -19,8 +19,8 @@ public class SaveMyCooldowns {
    * That way, it's clear which mod wrote info, warnings, and errors.
    */
   public static final Logger LOGGER = LoggerFactory.getLogger("save_my_cooldowns");
-  public static final String VERSION = /*$ mod_version*/ "0.1.0";
-  public static final String MINECRAFT = /*$ minecraft*/ "26.3";
+  public static final String VERSION = /*$ mod_version*/"0.1.1";
+  public static final String MINECRAFT = /*$ minecraft*/"26.3";
   public static final String ID = "save_my_cooldowns";
 
   /**
@@ -48,13 +48,13 @@ public class SaveMyCooldowns {
     return newCooldowns;
   }));
 
-  public static StreamCodec<RegistryFriendlyByteBuf, ItemCooldowns.CooldownInstance> COOLDOWN_INSTANCE_STREAM_CODEC = StreamCodec.composite(
+  public static StreamCodec<ByteBuf, ItemCooldowns.CooldownInstance> COOLDOWN_INSTANCE_STREAM_CODEC = StreamCodec.composite(
     ByteBufCodecs.INT, ItemCooldowns.CooldownInstance::startTime,
     ByteBufCodecs.INT, ItemCooldowns.CooldownInstance::endTime,
     ItemCooldowns.CooldownInstance::new
   );
 
-  public static StreamCodec<RegistryFriendlyByteBuf, ItemCooldowns> COOLDOWN_STREAM_CODEC = StreamCodec.composite(
+  public static StreamCodec<ByteBuf, ItemCooldowns> COOLDOWN_STREAM_CODEC = StreamCodec.composite(
     ByteBufCodecs.map(HashMap::new, Identifier.STREAM_CODEC, COOLDOWN_INSTANCE_STREAM_CODEC), (ItemCooldowns cooldowns) -> cooldowns.cooldowns,
     ByteBufCodecs.INT, (ItemCooldowns cooldowns) -> cooldowns.tickCount,
     (map, tickCount) -> {
